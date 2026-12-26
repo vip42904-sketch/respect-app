@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: respect-app
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/maintenance
+    disk:
+      name: respect-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: RESPECT_DB
+        value: /data/respect.sqlite3
+      - key: OWNER_CODE
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false

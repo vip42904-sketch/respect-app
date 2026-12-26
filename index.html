@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09070f">
+<title>RESPECT APP</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#09070f;--panel:#12101b;--panel2:#171323;--line:#292238;--purple:#9b55ff;--purple2:#702be0;--text:#f8f5ff;--muted:#a69bb9;--blue:#2997ff;--danger:#ff5577}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:84px;background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:rgba(9,7,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 16px}
+.headrow{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:22px;letter-spacing:.3px}.brand span{color:var(--purple)}.head-actions{display:flex;gap:16px}.iconbtn{border:0;background:none;color:var(--purple);font-size:22px;padding:5px;position:relative}.dot{position:absolute;top:0;right:0;background:var(--purple2);color:white;border-radius:20px;font-size:10px;padding:2px 5px}
+.tabs{display:flex;margin-top:12px;border-bottom:1px solid var(--line)}.tab{flex:1;background:none;border:0;color:var(--muted);padding:12px;font-weight:700}.tab.active{color:var(--text);border-bottom:3px solid var(--purple)}
+main{padding:14px}.screen{display:none}.screen.active{display:block}
+.compose{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:18px;margin-bottom:14px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#38176a,#a34dff);display:grid;place-items:center;font-weight:900;color:white;flex:none}.compose input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);outline:0}.purplebtn{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border:0;border-radius:13px;padding:10px 16px;font-weight:800}
+.post{padding:15px 0;border-bottom:1px solid var(--line);display:flex;gap:11px}.postbody{flex:1;min-width:0}.posttop{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.name{font-weight:800}.handle,.time{color:var(--muted);font-size:13px}.verified{color:var(--blue);font-size:15px}.verified-badge{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex:none;margin-inline-start:3px}.posttext{line-height:1.7;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;align-items:center;justify-content:space-between;gap:4px;max-width:520px;margin-top:12px;color:#9e94b2}
+.action{display:inline-flex;align-items:center;gap:7px;min-width:58px;justify-content:flex-start;background:transparent;border:0;color:inherit;padding:5px 3px;font-size:13px;transition:color .15s,transform .15s}
+.action svg{width:21px;height:21px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.action:active{transform:scale(.92)}.action.reply:hover{color:#42a5f5}.action.repost:hover,.action.repost.on{color:#36c98f}.action.like:hover,.action.like.on{color:#f05aa6}.action.share:hover{color:var(--purple)}
+.action.on svg{stroke-width:2.5}
+.reply-count{color:inherit}
+.reply-modal-post{border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:12px;color:var(--muted);line-height:1.7}
+.reply-compose{display:flex;gap:10px;align-items:flex-start}.reply-compose .avatar{width:38px;height:38px}
+.reply-compose textarea{flex:1;min-height:100px}
+.reply-list{margin-top:14px}.reply-item{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.6}.reply-item b{font-size:13px}.reply-item p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px 18px;text-align:center;color:var(--muted);line-height:1.8}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:5px}
+.sectiontitle{font-size:20px;font-weight:900;margin:8px 0 14px}.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:var(--panel);color:var(--muted)}.pill.active{background:#2a1745;border-color:var(--purple);color:white}
+.trend{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}.rank{color:var(--purple);font-weight:900;width:24px}.trendinfo{flex:1}.trendtag{font-weight:800}.trendcount{font-size:12px;color:var(--muted);margin-top:4px}
+.inbox-tabs{display:flex;gap:7px;margin-bottom:12px}.inbox-tabs button{flex:1}.conversation{display:flex;gap:11px;align-items:center;padding:13px 3px;border-bottom:1px solid var(--line);cursor:pointer}.convinfo{flex:1;min-width:0}.convname{font-weight:800}.preview{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.tiny{font-size:11px;color:var(--muted)}
+.profile-head{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.stats{display:flex;gap:20px;color:var(--muted);font-size:13px;margin-top:12px}.stats b{color:var(--text)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:8;background:rgba(12,9,19,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.nav{width:min(760px,100%);display:flex;justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;min-width:52px}.nav button.active{color:var(--purple)}.nav .plus{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;font-size:25px;line-height:1}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:20}.modal.show{display:flex}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px;width:100%;max-width:760px;margin:auto;max-height:88dvh;overflow:auto}.sheet textarea,.sheet input{width:100%;background:#0b0911;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;outline:none}.sheet textarea{min-height:110px;resize:vertical}.sheet{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.close{background:none;border:0;color:var(--muted);font-size:24px}
+.chatlog{max-height:45dvh;overflow:auto;margin:12px 0}.bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#211832;margin:8px 0 8px auto;line-height:1.5}.bubble.mine{margin:8px auto 8px 0;background:#51258c}.notice{padding:12px;border-bottom:1px solid var(--line);color:var(--muted)}.notice b{color:var(--text)}
+@media(min-width:700px){main{padding:20px}.post{padding:18px 10px}.bottom{padding-bottom:10px}}
+
+.auth-grid{display:grid;gap:8px}.auth-grid input,.auth-grid select{width:100%;background:#0b0911;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0;outline:none}
+.avatar-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+.avatar-choice{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.avatar-choice img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.avatar-choice img.selected{border-color:var(--purple);box-shadow:0 0 0 3px #9b55ff33}
+.owner-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.owner-actions{display:flex;gap:8px;flex-wrap:wrap}.owner-actions button{flex:1;min-width:120px}
+
+/* RESPECT visual language — tuned to the supplied reference image */
+:root{--bg:#030205;--panel:#0d0914;--panel2:#171020;--line:#292132;--purple:#a020ff;--purple2:#6e16d7;--text:#fbf9ff;--muted:#a79ab9}
+body{background:#020103;background-image:radial-gradient(ellipse at 50% -10%,rgba(113,28,190,.19),transparent 42%),linear-gradient(180deg,#050308,#020103 46%)}
+.app{max-width:760px;padding-bottom:98px;background:transparent}
+header{padding:24px 20px 10px;background:rgba(2,1,4,.96);border-bottom:1px solid rgba(153,91,205,.22)}
+.headrow{min-height:82px;gap:12px}.brand{display:flex;align-items:center;gap:13px;font-size:0;letter-spacing:0;cursor:pointer}.brand img{width:72px;height:72px;object-fit:cover;border-radius:18px;box-shadow:0 0 22px #7e21d744}.brand-word{font-size:27px;font-style:italic;font-weight:950;letter-spacing:1px;color:#fff}.brand-word b{display:block;color:#a020ff;font-size:18px;text-align:left;letter-spacing:3px;margin-top:-4px}
+.head-actions{gap:12px}.iconbtn{color:#fff;padding:8px}.iconbtn svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.login-icon{color:#b66aff}
+.tabs{margin-top:18px;border:0;gap:10px}.tab{border:2px solid #32263d;border-radius:999px;padding:11px 12px;font-size:17px;color:#d0c5df;background:#07050a}.tab.active{border-color:#9e20ff;color:#fff;background:linear-gradient(180deg,#42106f,#180a27);box-shadow:0 0 14px #8e22e955}
+main{padding:12px 15px}.compose{min-height:88px;padding:12px 13px;border-radius:26px;background:linear-gradient(105deg,#100a19,#08060c);border:1px solid #3a2a4a;box-shadow:inset 0 0 22px #8d28ce12;margin:16px 0 18px}.compose .avatar,.compose .avatar-photo{width:54px;height:54px;border-radius:50%;border:1px solid #9e4aff}.compose input{font-size:16px;color:#eee}.compose input::placeholder{color:#93869f}.purplebtn{border-radius:20px;padding:13px 19px;background:linear-gradient(135deg,#a323ff,#7216dc);box-shadow:0 5px 18px #7818ce44}
+.post{padding:18px 0 16px;gap:12px;border-bottom:1px solid rgba(164,125,190,.2)}.post-avatar{width:58px;height:58px;border-radius:50%;flex:none;overflow:hidden;border:1.5px solid #8d27e8;background:#09050e;display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px}.post-avatar img{width:100%;height:100%;object-fit:cover}.posttop{gap:7px;min-height:27px}.name{font-size:16px}.handle,.time{font-size:13px;color:#a79ab8}.verified{color:#a323ff;font-size:18px}.verified-badge{width:18px;height:18px;display:inline-block;vertical-align:-3px;flex:none;margin-inline-start:3px}.post-more{margin-inline-start:auto;border:0;background:none;color:#9d91aa;font-size:23px;line-height:1}.posttext{font-size:16px;line-height:1.85;margin:9px 0 12px}.post-media{display:block;width:100%;max-height:330px;object-fit:cover;border:1px solid #6e3b90;border-radius:18px;margin:12px 0}.actions{max-width:none;margin-top:13px;color:#a99bbb;gap:2px}.action{min-width:0;gap:6px;font-size:13px;padding:5px 2px}.action svg{width:22px;height:22px}.view-count{cursor:default}
+.empty{border:1px dashed #33243f;background:linear-gradient(145deg,#0c0812,#050408);border-radius:20px;color:#a89bb7;padding:30px 18px}.empty strong{color:#fff}
+.sectiontitle{font-size:22px}.profile-head,.owner-card{background:linear-gradient(145deg,#100b18,#08060c);border-color:#39264a;border-radius:22px}
+.bottom{background:rgba(2,1,4,.97);border-top:1px solid rgba(157,94,190,.25);padding:8px 8px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0008}.nav{width:min(760px,100%);align-items:center}.nav button{font-size:11px;min-width:58px;gap:5px;color:#a89bb9}.nav button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav button.active{color:#a323ff}.nav .plus{width:58px;height:58px;min-width:58px;border:3px solid #9f20ff;box-shadow:0 0 0 5px #5d1b8a33,0 0 20px #8c1eea66;font-size:36px;padding:0}
+.modal{background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}.sheet{background:#0c0812;border-color:#382447;border-radius:25px 25px 0 0}.sheet input,.sheet textarea,.auth-grid input{background:#08060c;border-color:#392846}.pill{background:#100b18;border-color:#3b2b4a;color:#d4c5e3}.pill.active{background:#32114d;border-color:#a323ff}
+@media(max-width:430px){header{padding:18px 16px 9px}.headrow{min-height:72px}.brand img{width:60px;height:60px;border-radius:15px}.brand-word{font-size:23px}.brand-word b{font-size:15px}.main{padding-inline:12px}.post{gap:10px}.post-avatar{width:52px;height:52px}.posttext{font-size:15px}.nav button{min-width:51px;font-size:10px}.nav button svg{width:24px;height:24px}.nav .plus{width:54px;height:54px;min-width:54px}}
+
+
+/* Profile page: Twitter-inspired layout, retaining RESPECT identity */
+.profile-cover{height:142px;border-radius:20px 20px 0 0;background:radial-gradient(circle at 78% 18%,#9e4aff88,transparent 38%),linear-gradient(125deg,#160d22,#321052 58%,#09060d);border:1px solid #3b2850;border-bottom:0;position:relative;overflow:hidden}
+.profile-cover:after{content:"☈";position:absolute;inset:auto 18px -40px auto;font-size:170px;line-height:1;color:#ffffff0b;font-weight:900}
+.profile-card{background:linear-gradient(155deg,#100b18,#08060c);border:1px solid #39264a;border-radius:0 0 22px 22px;padding:0 17px 18px;margin-bottom:18px}
+.profile-toolbar{display:flex;justify-content:flex-end;gap:8px;min-height:58px;align-items:center}
+.profile-main-avatar{width:104px;height:104px;border-radius:50%;border:5px solid #09060d;background:#160d20;object-fit:cover;margin-top:-62px;position:relative;z-index:1;box-shadow:0 5px 20px #0009}
+.profile-main-avatar.fallback{display:grid;place-items:center;color:white;font-size:38px;font-weight:900}
+.profile-identity{margin-top:9px}.profile-identity .name{font-size:22px;font-weight:900}.profile-identity .handle{font-size:14px;margin-top:3px}
+.profile-bio{color:#e7deee;line-height:1.8;margin:13px 0 10px;white-space:pre-wrap}
+.profile-meta{display:flex;gap:14px;flex-wrap:wrap;color:#a99bb8;font-size:12px;margin:8px 0 13px}
+.profile-stats{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 4px;color:#aa9bb9;font-size:13px}.profile-stats b{color:#fff;font-size:15px}
+.profile-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #35233f;margin:0 0 8px}
+.profile-tabs button{background:none;border:0;color:#a99bb8;padding:14px 3px;font-weight:800;border-bottom:3px solid transparent}
+.profile-tabs button.active{color:#fff;border-color:#a323ff}
+.google-signin{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;background:#fff;color:#222;border:0;border-radius:15px;padding:14px;font-weight:800;font-size:15px;margin:12px 0}
+.google-g{font-weight:900;font-size:21px;color:#4285f4}
+.auth-note{background:#160d20;border:1px solid #39264a;border-radius:13px;padding:11px;color:#c9bbd7;line-height:1.7}
+.profile-edit-action{border:1px solid #6d4a86;border-radius:22px;padding:9px 18px;background:transparent;color:#fff;font-weight:800}
+
+
+
+/* RESPECT private local authentication experience */
+.login-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 0%,#552078 0%,#1b0b2b 28%,#08050e 68%,#020103 100%);overflow-y:auto}
+.login-gate:before,.login-gate:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(75px);opacity:.2;pointer-events:none;background:#a323ff}.login-gate:before{top:-110px;right:-80px}.login-gate:after{bottom:-130px;left:-90px;background:#5b28a5}
+.login-gate.hidden{display:none}
+.login-card{position:relative;width:min(460px,100%);max-height:calc(100dvh - 30px);overflow:auto;padding:28px 24px 22px;border:1px solid #70419a;border-radius:30px;background:linear-gradient(155deg,rgba(25,13,39,.98),rgba(8,6,13,.99) 68%);box-shadow:0 25px 100px #000c,0 0 45px #9627d522,inset 0 1px #ffffff12;text-align:center}
+.login-card:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#d9a8ff,transparent)}
+.gate-logo{width:82px;height:82px;object-fit:cover;border-radius:24px;box-shadow:0 0 0 5px #ffffff08,0 0 35px #a323ff66;border:1px solid #a66bd6}
+.gate-title{font-size:30px;font-weight:1000;letter-spacing:1.5px;margin-top:14px;text-shadow:0 4px 24px #a323ff55}.gate-title span{color:#c18aff}
+.login-card p{color:#cfc0dc;margin:8px 0 18px;font-size:13px}
+.gate-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;margin:0 auto 12px;border:1px solid #633b80;border-radius:99px;background:#241333;color:#e4c9ff;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.auth-grid{gap:9px!important}.auth-grid input{min-height:48px!important;padding:13px 15px!important;border-radius:14px!important;border:1px solid #49305e!important;background:linear-gradient(110deg,#0a0710,#130c1c)!important;color:#fff!important;font-size:14px!important;transition:border-color .2s,box-shadow .2s}.auth-grid input:focus{border-color:#b15cff!important;box-shadow:0 0 0 3px #a323ff22;outline:none}.auth-grid input::placeholder{color:#9e8cab}
+#authSubmit{min-height:50px;border-radius:15px!important;background:linear-gradient(110deg,#7d22b9,#a323ff 55%,#6721a5)!important;border:1px solid #c17aff!important;box-shadow:0 8px 24px #8e22c544,inset 0 1px #ffffff35;font-weight:950;letter-spacing:.3px}
+#authSubmit:disabled{opacity:.65;cursor:wait}.auth-grid .pill{min-height:44px;border-radius:14px!important;background:#171020!important;border:1px solid #49305e!important;color:#e4d4f1!important}
+.auth-note{margin-top:13px!important;background:#100b18!important;border:1px solid #38254b!important;border-radius:13px!important;padding:10px 12px!important;color:#a995bb!important;font-size:11px!important;line-height:1.8!important}
+.gate-foot{margin-top:14px;color:#786985;font-size:10px;letter-spacing:.3px}
+.tiktok-signin{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;background:#111;color:#fff;border:1px solid #444;border-radius:15px;padding:14px;font-weight:800;font-size:15px;margin:10px 0}
+.cover-edit{position:absolute;left:12px;bottom:12px;background:#09060dcc}
+.post-more{cursor:pointer}
+.post-menu{position:absolute;z-index:15;left:10px;top:34px;min-width:190px;background:#130d1c;border:1px solid #51336b;border-radius:14px;padding:7px;box-shadow:0 10px 35px #000b}
+.post-menu button{display:block;width:100%;padding:11px;background:none;border:0;text-align:right;color:#f7efff;border-radius:9px}
+.post-menu button:hover{background:#2b1740}
+.news-card{padding:15px 0;border-bottom:1px solid var(--line);line-height:1.8}
+.news-card img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:9px}
+
+
+/* KICK live directory */
+.kick-screen-title{font-size:23px;font-weight:1000;margin:5px 0 6px}
+.kick-screen-sub{font-size:12px;color:#a99bbb;margin-bottom:16px;line-height:1.7}
+.kick-status{display:flex;align-items:center;gap:8px;color:#bdb0ca;font-size:13px;margin:12px 0}
+.kick-status .dot{width:8px;height:8px;border-radius:50%;background:#a323ff;box-shadow:0 0 12px #a323ff}
+.kick-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.kick-card{display:flex;position:relative;overflow:hidden;min-height:116px;border:1px solid #39264a;border-radius:18px;background:linear-gradient(110deg,#160d20,#08060c);color:white;text-decoration:none;box-shadow:0 8px 24px #0005}
+.kick-thumb{width:42%;min-width:126px;max-width:190px;object-fit:cover;background:#17101e}
+.kick-card-info{padding:13px 12px;display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:7px}
+.kick-card-name{font-weight:950;font-size:16px;overflow-wrap:anywhere}
+.kick-card-title{font-size:12px;color:#b9a9c8;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kick-live-badge{display:inline-flex;align-items:center;gap:5px;width:max-content;border-radius:7px;padding:4px 8px;background:#c91635;color:white;font-size:10px;font-weight:1000;letter-spacing:.5px}
+.kick-live-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:white;animation:kickPulse 1.2s infinite}
+.kick-offline-note{text-align:center;padding:32px 18px;border:1px dashed #39264a;border-radius:18px;background:#0c0812;color:#b9a9c8}
+.kick-offline-note strong{display:block;color:white;font-size:18px;margin-bottom:8px}
+.kick-nav-icon{font-size:22px;line-height:25px}
+@keyframes kickPulse{50%{opacity:.3}}
+@media(max-width:430px){.kick-card{min-height:104px}.kick-thumb{width:38%;min-width:112px}.kick-card-info{padding:10px}.kick-card-name{font-size:14px}.nav button{min-width:0;flex:1}.nav button svg{width:22px;height:22px}.nav .plus{flex:0 0 50px}}
+
+
+.search-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);backdrop-filter:blur(9px);display:none;align-items:flex-start;justify-content:center;padding:7vh 14px 20px}
+.search-dialog{width:min(100%,620px);max-height:86vh;display:flex;flex-direction:column;background:#12101b;border:1px solid #392955;border-radius:20px;overflow:hidden;box-shadow:0 24px 80px #000b}
+.search-head{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.search-head input{flex:1;min-width:0;border:1px solid #493568;background:#09070f;color:var(--text);border-radius:24px;padding:13px 16px;outline:none}
+.search-head input:focus{border-color:var(--purple);box-shadow:0 0 0 2px #9b55ff33}
+.search-close{width:38px;height:38px;border:0;border-radius:50%;background:#211a30;color:white;font-size:25px}
+.search-tabs{display:flex;border-bottom:1px solid var(--line)}
+.search-tabs button{flex:1;padding:13px;background:none;border:0;color:var(--muted);border-bottom:2px solid transparent}
+.search-tabs button.active{color:white;border-color:var(--purple);font-weight:700}
+.search-results{overflow:auto;min-height:160px}
+.search-hint{padding:28px 16px;text-align:center;color:var(--muted)}
+.search-post{padding:16px;border-bottom:1px solid var(--line);line-height:1.7}
+.search-post>div{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.search-post img{display:block;max-width:100%;max-height:280px;border-radius:13px;margin-top:8px}
+.search-post small{color:var(--muted)}
+.search-account{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.search-avatar{width:46px;height:46px;border-radius:50%;background:#282039;display:grid;place-items:center;overflow:hidden;flex:none}
+.search-avatar img{width:100%;height:100%;object-fit:cover}
+.search-bio{font-size:13px;color:var(--muted);margin-top:3px}
+.login-icon{display:none!important}
+
+</style>
+</head>
+<body>
+<div id="loginGate" class="login-gate">
+ <div class="login-card">
+  <div class="gate-kicker"><span>✦</span> PRIVATE COMMUNITY <span>✦</span></div>
+  <img src="assets/respect-logo.jpeg" alt="RESPECT" class="gate-logo">
+  <div class="gate-title">RESPECT <span>APP</span></div>
+  <p>بوابتك الخاصة… هويتك، حضورك، ومجتمعك.</p>
+  <div class="auth-grid" id="localAuthForm">
+   <input id="authName" autocomplete="name" placeholder="الاسم الكامل *" aria-label="الاسم الكامل" required>
+   <input id="authHandle" autocomplete="username" placeholder="اسم المستخدم Username *" aria-label="اسم المستخدم" required>
+   <input id="authEmail" type="email" autocomplete="email" placeholder="البريد الإلكتروني *" aria-label="البريد الإلكتروني" required>
+   <input id="authPassword" type="password" autocomplete="new-password" placeholder="كلمة المرور (8 خانات على الأقل) *" aria-label="كلمة المرور" required>
+   <input id="authConfirm" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور *" aria-label="تأكيد كلمة المرور" required>
+   <button type="button" class="purplebtn" id="authSubmit" onclick="submitLocalAuth()">إنشاء حساب RESPECT</button>
+   <button type="button" class="pill" id="authSwitch" onclick="toggleLocalAuth()">لدي حساب — تسجيل الدخول</button>
+  </div>
+  <div class="auth-note" id="gateStatus">حسابك وتغريداتك تُحفظ على خادم RESPECT APP وتظهر لجميع المستخدمين.</div>
+  <div class="gate-foot">RESPECT APP · YOUR SPACE · YOUR IDENTITY</div>
+ </div>
+</div>
+<div class="app" id="mainApp">
+<header>
+ <div class="headrow">
+  <div class="brand" aria-label="RESPECT APP"><img src="assets/respect-logo.jpeg" alt="RESPECT logo"><span class="brand-word">RESPECT <b>APP</b></span></div>
+  <div class="head-actions">
+   <button class="iconbtn searchbtn" aria-label="بحث" onclick="searchPrompt()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"></circle><path d="m16.2 16.2 5 5"></path></svg></button>
+   <button class="iconbtn login-icon" id="authHeaderBtn" aria-label="تسجيل الدخول" onclick="openAuth()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.8-4.2 3.5-6.3 8-6.3s7.2 2.1 8 6.3"></path></svg></button>
+  </div>
+ </div>
+ <div class="tabs" id="feedTabs"><button class="tab" data-feed="following" onclick="setFeed('following')">أتابعه</button><button class="tab active" data-feed="forYou" onclick="setFeed('forYou')">لك</button></div>
+</header>
+<main>
+<section class="screen active" id="home">
+ <div class="compose"><div id="miniAvatar" class="avatar">☈</div><input readonly placeholder="ماذا يدور في بالك؟" onclick="openCompose()"><button class="purplebtn" onclick="openCompose()">نشر</button></div>
+ <div id="feedList"></div>
+</section>
+<section class="screen" id="kick"><div class="kick-screen-title">قسم كيك</div><div class="kick-screen-sub">بثوث الستريمرز — اضغط على مستطيل البث المباشر للانتقال إلى قناته في كيك.</div><div id="kickStatus" class="kick-status"><span class="dot"></span> جاري التحقق من البثوث...</div><div id="kickList" class="kick-grid"></div></section>
+<section class="screen" id="news">
+ <div class="sectiontitle">أخبار ريسبكت</div>
+ <div id="newsList" class="empty"><strong>لا توجد أخبار منشورة حالياً</strong>ستظهر هنا الأخبار التي يضيفها الحساب الرسمي أو الإدارة مع مصدرها.</div>
+</section>
+<section class="screen" id="trends">
+ <div class="sectiontitle">الترندات 🔥</div>
+ <div class="subtabs"><button class="pill active">الأكثر تداولاً</button><button class="pill">الأسرع صعوداً</button></div>
+ <div id="trendList" class="empty"><strong>لا توجد ترندات بعد</strong>ستظهر الوسوم هنا عندما يبدأ المستخدمون بنشرها والتفاعل معها فعلياً.</div>
+</section>
+<section class="screen" id="inbox">
+ <div class="sectiontitle">الوارد</div>
+ <div class="inbox-tabs"><button class="pill active" data-inbox="all" onclick="setInbox('all')">الكل</button><button class="pill" data-inbox="messages" onclick="setInbox('messages')">الرسائل</button><button class="pill" data-inbox="notifications" onclick="setInbox('notifications')">الإشعارات</button></div>
+ <div id="inboxContent" class="empty"><strong>الوارد فارغ حالياً</strong>ستظهر هنا الرسائل الخاصة وإشعارات الإعجاب والردود والمتابعات.</div>
+</section>
+<section class="screen" id="profile">
+ <div class="profile-cover" id="profileCover"><button class="profile-edit-action cover-edit" onclick="changeBanner()">تغيير البانر</button></div>
+  <input id="bannerPicker" type="file" accept="image/*" hidden>
+ <div class="profile-card">
+  <div class="profile-toolbar"><button class="profile-edit-action" onclick="editProfile()">تعديل الملف الشخصي</button><button class="profile-edit-action" onclick="logout()">تسجيل الخروج</button></div>
+  <img id="profileAvatar" class="profile-main-avatar" src="avatars/avatar-1.jpeg" alt="الصورة الشخصية">
+  <div class="profile-identity"><div class="name" id="profileName">حسابي</div><div class="handle" id="profileHandle">@user</div></div>
+  <p class="profile-bio" id="bio">أضف نبذة تعريفية عنك.</p>
+  <div class="profile-meta"><span id="profileEmail"></span><span id="profileJoined"></span><button class="pill" onclick="changeAvatarFromAlbum()">تغيير الصورة</button></div>
+  <div class="profile-stats"><span><b id="followingCount">0</b> أتابعه</span><span><b id="followersCount">0</b> متابع</span></div>
+ </div>
+ <div class="profile-tabs"><button class="active" data-profile-tab="posts" onclick="setProfileTab('posts')">التغريدات</button><button data-profile-tab="replies" onclick="setProfileTab('replies')">الردود</button><button data-profile-tab="media" onclick="setProfileTab('media')">الوسائط</button><button data-profile-tab="likes" onclick="setProfileTab('likes')">الإعجابات</button></div>
+ <div id="myPosts"></div>
+</section>
+</main>
+<nav class="bottom"><div class="nav">
+ <button class="active" data-screen="home" onclick="handleHomeTap();showScreen('home')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+ <button data-screen="trends" onclick="showScreen('trends')"><span style="font-size:22px;line-height:25px">#</span>الترندات</button>
+ <button data-screen="news" onclick="showScreen('news')"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>الأخبار</button>
+ <button class="plus" aria-label="تغريدة جديدة" onclick="openCompose()">＋</button>
+ <button data-screen="inbox" onclick="showScreen('inbox')"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>الوارد</button>
+ <button data-screen="kick" onclick="showScreen('kick')"><span class="kick-nav-icon">▶</span>كيك</button>
+ <button data-screen="profile" onclick="showScreen('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.5-6.3 8-6.3s7.2 2.1 8 6.3"/></svg>الملف التعريفي</button>
+</div></nav>
+</div>
+<div class="modal" id="composeModal" onclick="if(event.target===this)closeModal('composeModal')"><div class="sheet"><div class="row"><b>تغريدة جديدة</b><button class="close" onclick="closeModal('composeModal')">×</button></div><textarea id="tweetText" maxlength="1000" placeholder="ماذا تريد أن تشارك؟"></textarea><div class="row"><span class="tiny" id="charCount">0 / 1000</span><button class="purplebtn" onclick="publishTweet()">نشر التغريدة</button></div></div></div>
+<div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')"><div class="sheet"><div class="row"><b>تعديل الملف الشخصي</b><button class="close" onclick="closeModal('profileModal')">×</button></div><input id="editName" maxlength="30" placeholder="الاسم المعروض"><input id="editHandle" placeholder="اسم المستخدم بدون @"><textarea id="editBio" placeholder="نبذة تعريفية"></textarea><button class="purplebtn" onclick="saveProfile()">حفظ</button></div></div>
+<div class="modal" id="replyModal" onclick="if(event.target===this)closeModal('replyModal')"><div class="sheet"><div class="row"><b>الردود</b><button class="close" onclick="closeModal('replyModal')">×</button></div><div id="replyParent" class="reply-modal-post"></div><div id="replyList" class="reply-list"></div><div class="reply-compose"><div class="avatar" id="replyAvatar">☈</div><textarea id="replyText" maxlength="280" placeholder="غرّد بردك..."></textarea></div><div class="row"><span class="tiny" id="replyCount">0 / 280</span><button class="purplebtn" onclick="sendReply()">رد</button></div></div></div>
+<div class="modal" id="chatModal" onclick="if(event.target===this)closeModal('chatModal')"><div class="sheet"><div class="row"><b id="chatTitle">محادثة</b><button class="close" onclick="closeModal('chatModal')">×</button></div><div class="empty"><strong>المراسلة تحتاج حساباً آخر متصلاً</strong>ميزة الرسائل الخاصة غير مفعّلة حالياً.</div></div></div>
+
+<div class="modal" id="ownerAccessModal" onclick="if(event.target===this)closeModal('ownerAccessModal')"><div class="sheet"><div class="row"><b>دخول المالك OWNER</b><button class="close" onclick="closeModal('ownerAccessModal')">×</button></div><p class="tiny">منطقة سرية — أدخل رمز المالك للمتابعة.</p><input id="ownerAccessCode" type="password" autocomplete="off" placeholder="رمز OWNER" onkeydown="if(event.key==='Enter')verifyOwnerAccess()"><div id="ownerAccessError" style="color:#ff5577;font-size:13px;min-height:22px"></div><button class="purplebtn" style="width:100%" onclick="verifyOwnerAccess()">دخول لوحة OWNER</button></div></div>
+<div class="modal" id="ownerModal" onclick="if(event.target===this)closeModal('ownerModal')"><div class="sheet">
+ <div class="row"><b>لوحة Owner</b><button class="close" onclick="closeModal('ownerModal')">×</button></div>
+ <div class="tiny">لوحة المالك الخاصة — تعرض البلاغات المسجلة في هذه النسخة المحلية.</div>
+ <div class="owner-card"><b>نشر خبر في قناة الأخبار</b>
+  <input id="ownerNewsTitle" maxlength="100" placeholder="عنوان الخبر">
+  <textarea id="ownerNewsBody" placeholder="اكتب تفاصيل الخبر"></textarea>
+  <button class="purplebtn" onclick="publishOwnerNews()">نشر الخبر</button>
+ </div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+let state=JSON.parse(localStorage.getItem('respect_app_state')||'null')||{user:{name:'حسابي',handle:'user',bio:'أضف نبذة تعريفية عنك.',email:'',avatar:'',createdAt:0,nameChangedAt:0,handleChangedAt:0},posts:[],following:[],inbox:[],testFollowers:[],hiddenPostIds:[],blockedHandles:[],news:[]};
+state.posts=(state.posts||[]).map(p=>({...p,likes:p.likes||[],reposts:p.reposts||[],replies:p.replies||[]}));state.inbox=state.inbox||[];state.following=state.following||[];state.hiddenPostIds=state.hiddenPostIds||[];state.blockedHandles=state.blockedHandles||[];state.news=state.news||[];
+let feed='forYou', inboxTab='all', profileTab='posts';
+function save(){localStorage.setItem('respect_app_state',JSON.stringify(state));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showScreen(id){if(!isAuthenticated()){openAuthGate();return}document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button[data-screen]').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));$('feedTabs').style.display=id==='home'?'flex':'none';if(id==='inbox')renderInbox();if(id==='trends')renderTrends();if(id==='news')renderNews();if(id==='profile'){renderProfile();if(apiUser?.role==='admin')openAdminPanel()}if(id==='kick'){renderKick();refreshKickLive()}}
+function setFeed(v){feed=v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.feed===v));renderFeed()}
+function setInbox(v){inboxTab=v;document.querySelectorAll('[data-inbox]').forEach(x=>x.classList.toggle('active',x.dataset.inbox===v));renderInbox()}
+function openCompose(){if(!requireAuth())return;$('tweetText').value='';$('charCount').textContent='0 / 1000';$('composeModal').classList.add('show');$('tweetText').focus()}
+function closeModal(id){$(id).classList.remove('show')}
+$('tweetText').addEventListener('input',e=>$('charCount').textContent=e.target.value.length+' / 1000');
+async function publishTweet(){
+ if(!requireAuth())return;
+ const text=$('tweetText').value.trim();
+ if(!text)return alert('اكتب محتوى التغريدة أولاً.');
+ const btn=document.querySelector('#composeModal .purplebtn');
+ if(btn){btn.disabled=true;btn.textContent='جارٍ النشر...'}
+ try{
+  await api('/posts','POST',{text});
+  $('tweetText').value='';$('charCount').textContent='0 / 1000';
+  closeModal('composeModal');await refreshShared();showScreen('home');
+ }catch(e){alert(e.message||'تعذر نشر التغريدة. حاول مرة ثانية.')}
+ finally{if(btn){btn.disabled=false;btn.textContent='نشر التغريدة'}}
+}
+const ICONS={
+ reply:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>',
+ repost:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+ like:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+ views:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
+let activeReplyId=null;
+function renderFeed(){
+ let posts=state.posts.filter(p=>!state.hiddenPostIds.includes(p.id)&&!state.blockedHandles.includes(p.handle)&&(feed==='forYou'||p.handle===state.user.handle||state.following.includes(p.handle)));
+ $('feedList').innerHTML=posts.length?posts.map(p=>{
+  p.likes=p.likes||[];p.reposts=p.reposts||[];p.replies=p.replies||[];
+  const liked=p.likes.includes(state.user.handle), reposted=p.reposts.includes(state.user.handle);
+  return `<article class="post"><div class="post-avatar">${state.user.avatar?`<img src="${state.user.avatar}" alt="">`:'<span>☈</span>'}</div><div class="postbody" style="position:relative"><div class="posttop"><span class="name">${esc(p.author)}</span>${p.verified?'<span class="verified" aria-label="موثق">✦</span>':''}<span class="handle">@${esc(p.handle)}</span><span class="time">· ${new Date(p.created).toLocaleString('ar-SA')}</span><button class="post-more" aria-label="المزيد" onclick="openPostMenu(event,${p.id})">⋮</button></div><div class="posttext">${esc(p.text)}</div>${p.image?`<img class="post-media" src="${p.image}" alt="مرفق التغريدة">`:''}<div class="actions">
+  <button class="action reply" aria-label="الردود" onclick="replyTweet(${p.id})">${ICONS.reply}<span class="reply-count">${p.replies.length||''}</span></button>
+  <button class="action repost ${reposted?'on':''}" aria-label="إعادة نشر" onclick="repost(${p.id})">${ICONS.repost}<span>${p.reposts.length||''}</span></button>
+  <button class="action like ${liked?'on':''}" aria-label="إعجاب" onclick="like(${p.id})">${ICONS.like}<span>${p.likes.length||''}</span></button>
+  <span class="action view-count" aria-label="المشاهدات">${ICONS.views}<span>${p.views||0}</span></span>
+  <button class="action share" aria-label="مشاركة" onclick="sharePost(${p.id})">${ICONS.share}</button>
+  </div></div></article>`;
+ }).join(''):'<div class="empty"><strong>لا توجد تغريدات هنا بعد</strong>لن نعرض تغريدات تجريبية أو حسابات وهمية. ابدأ بنشر أول تغريدة، وستظهر منشورات الحسابات التي تتابعها في «أتابعه».</div>';
+}
+function findPost(id){return state.posts.find(p=>p.id===id)}
+function like(id){let p=findPost(id);if(!p)return;p.likes=p.likes||[];let i=p.likes.indexOf(state.user.handle);i<0?p.likes.push(state.user.handle):p.likes.splice(i,1);save()}
+function repost(id){let p=findPost(id);if(!p)return;p.reposts=p.reposts||[];let i=p.reposts.indexOf(state.user.handle);if(i<0)p.reposts.push(state.user.handle);else p.reposts.splice(i,1);save()}
+function replyTweet(id){
+ const p=findPost(id);if(!p)return;activeReplyId=id;p.replies=p.replies||[];
+ $('replyParent').innerHTML=`<b>${esc(p.author)}${verifiedBadge(p.verified)} <span class="handle">@${esc(p.handle)}</span></b><div>${esc(p.text)}</div>`;
+ $('replyList').innerHTML=p.replies.length?p.replies.map(r=>`<div class="reply-item"><b>${esc(r.author)}${verifiedBadge(r.verified)} <span class="handle">@${esc(r.handle)}</span></b><p>${esc(r.text)}</p></div>`).join(''):'<div class="tiny">لا توجد ردود بعد. كن أول من يرد.</div>';
+ $('replyText').value='';$('replyCount').textContent='0 / 280';$('replyAvatar').textContent=(state.user.name||'☈').slice(0,1);
+ $('replyModal').classList.add('show');setTimeout(()=>$('replyText').focus(),100);
+}
+$('replyText').addEventListener('input',e=>$('replyCount').textContent=e.target.value.length+' / 280');
+function sendReply(){
+ const p=findPost(activeReplyId), text=$('replyText').value.trim();if(!p)return;
+ if(!text){alert('اكتب ردك أولاً.');$('replyText').focus();return;}
+ p.replies=p.replies||[];p.replies.push({id:Date.now(),author:state.user.name,handle:state.user.handle,text,created:Date.now()});
+ state.inbox=state.inbox||[];state.inbox.unshift({type:'notification',title:'رد جديد',text:'أضفت رداً على تغريدة '+p.author,created:Date.now()});
+ closeModal('replyModal');save();
+}
+async function sharePost(id){
+ const p=findPost(id);if(!p)return;const content=p.text;
+ try{if(navigator.share)await navigator.share({title:'RESPECT APP',text:content});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(content);alert('تم نسخ نص التغريدة.');}else alert(content);}
+ catch(e){if(e.name!=='AbortError')alert('تعذرت المشاركة على هذا الجهاز.');}
+}
+function renderTrends(){let counts={};state.posts.forEach(p=>(p.text.match(/#[\p{L}\p{N}_]+/gu)||[]).forEach(t=>counts[t]=(counts[t]||0)+1));let arr=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);$('trendList').className=arr.length?'':'empty';$('trendList').innerHTML=arr.length?arr.map((x,i)=>`<button type="button" class="trend" style="width:100%;background:none;border:0;color:inherit;text-align:right;cursor:pointer" onclick="openHashtagSearch('${x[0]}')"><div class="rank">${i+1}</div><div class="trendinfo"><div class="trendtag">${esc(x[0])}</div><div class="trendcount">${x[1]} منشور داخل RESPECT APP</div></div><span style="color:var(--purple)">↗</span></button>`).join(''):'<strong>لا توجد ترندات بعد</strong>ستظهر الوسوم عند نشرها فعلياً في التغريدات.'}
+function openHashtagSearch(tag){searchPrompt();setTimeout(()=>{const input=document.getElementById('respectSearchInput');if(input){input.value=tag;searchMode='posts';setSearchMode('posts');}},80)}
+function renderInbox(){let items=state.inbox.filter(x=>inboxTab==='all'||(inboxTab==='messages'?x.type==='message':x.type==='notification'));$('inboxContent').className=items.length?'':'empty';$('inboxContent').innerHTML=items.length?items.map(x=>`<div class="notice"><b>${esc(x.title||'إشعار')}</b><div>${esc(x.text)}</div><span class="tiny">${new Date(x.created).toLocaleString('ar-SA')}</span></div>`).join(''):'<strong>الوارد فارغ حالياً</strong>ستظهر هنا الرسائل والإشعارات الحقيقية بعد ربط التطبيق بخادم وحسابات المستخدمين.'}
+function setProfileTab(tab){profileTab=tab;document.querySelectorAll('[data-profile-tab]').forEach(b=>b.classList.toggle('active',b.dataset.profileTab===tab));renderProfilePosts()}
+function renderProfile(){
+ $('profileName').textContent=state.user.name+(apiUser?.verified?' ☑️':'');$('profileHandle').textContent='@'+state.user.handle;
+ const src=state.user.avatar||'avatars/avatar-1.jpeg';$('profileAvatar').src=src;$('profileCover').style.backgroundImage=state.user.banner?`url(\"${state.user.banner}\")` : '';
+ $('miniAvatar').innerHTML=avatarHTML(42);$('replyAvatar').innerHTML=avatarHTML(38);
+ $('authHeaderBtn').setAttribute('aria-label',state.user.email?'حسابي':'تسجيل الدخول');
+ $('bio').textContent=state.user.bio||'أضف نبذة تعريفية عنك.';
+ $('profileEmail').textContent='البريد الإلكتروني مخفي حفاظاً على الخصوصية';
+ $('profileJoined').textContent=state.user.createdAt?'انضم في '+new Date(state.user.createdAt).toLocaleDateString('ar-SA'):'';
+ $('followingCount').textContent=state.following.length;
+ $('followersCount').textContent=apiUser?.followersDisplay??'—';
+ if(apiUser?.id)api('/users/'+apiUser.id).then(d=>{$('followingCount').textContent=d.following;$('followersCount').textContent=Number(d.followers).toLocaleString('en-US');apiUser.followersDisplay=d.followers}).catch(()=>{});
+ document.querySelectorAll('[data-profile-tab]').forEach(b=>b.classList.toggle('active',b.dataset.profileTab===profileTab));
+ renderProfilePosts();
+}
+function renderProfilePosts(){
+ let mine=state.posts.filter(p=>p.handle===state.user.handle);
+ if(profileTab==='replies')mine=mine.filter(p=>(p.replies||[]).some(r=>r.handle===state.user.handle));
+ if(profileTab==='media')mine=mine.filter(p=>p.image);
+ if(profileTab==='likes')mine=state.posts.filter(p=>(p.likes||[]).includes(state.user.handle));
+ $('myPosts').innerHTML=mine.length?mine.map(p=>`<article class="post"><div class="post-avatar"><img src="${esc(p.avatar||state.user.avatar||'avatars/avatar-1.jpeg')}" alt=""></div><div class="postbody" style="position:relative"><div class="posttop"><span class="name">${esc(p.author||state.user.name)}${verifiedBadge(p.verified)}</span><span class="handle">@${esc(p.handle||state.user.handle)}</span><span class="time">· ${new Date(p.created).toLocaleDateString('ar-SA')}</span></div><div class="posttext">${esc(p.text)}</div>${p.image?`<img class="post-media" src="${p.image}" alt="مرفق التغريدة">`:''}</div></article>`).join(''):'<div class="empty"><strong>لا يوجد محتوى هنا بعد</strong>سيظهر محتواك هنا مثل صفحة الملف الشخصي في تويتر.</div>';
+}
+function editProfile(){$('editName').value=state.user.name;$('editHandle').value=state.user.handle;$('editBio').value=state.user.bio;$('profileModal').classList.add('show')}
+async function saveProfile(){
+ const nextName=$('editName').value.trim()||'حسابي',nextHandle=$('editHandle').value.trim().replace(/^@/,'').toLowerCase(),nextBio=$('editBio').value.trim(),now=Date.now();
+ if(!/^[a-z0-9_]{3,20}$/.test(nextHandle)){alert('اليوزر يجب أن يكون 3 إلى 20 حرفًا إنجليزيًا أو رقمًا أو _.');return;}
+ if(nextName!==state.user.name&&state.user.nameChangedAt&&now-state.user.nameChangedAt<3*86400000){const left=Math.ceil((3*86400000-(now-state.user.nameChangedAt))/86400000);alert('يمكنك تغيير الاسم المستعار بعد '+left+' يوم تقريبًا.');return;}
+ if(nextHandle!==state.user.handle&&state.user.handleChangedAt&&now-state.user.handleChangedAt<10*86400000){const left=Math.ceil((10*86400000-(now-state.user.handleChangedAt))/86400000);alert('يمكنك تغيير اليوزر بعد '+left+' يوم تقريبًا.');return;}
+ try{await api('/profile','POST',{name:nextName,username:nextHandle,bio:nextBio,avatar:state.user.avatar||'',banner:state.user.banner||''});state.user.name=nextName;state.user.handle=nextHandle;state.user.bio=nextBio;state.user.nameChangedAt=nextName!==apiUser.name?now:state.user.nameChangedAt;state.user.handleChangedAt=nextHandle!==apiUser.username?now:state.user.handleChangedAt;apiUser={...apiUser,name:nextName,username:nextHandle,handle:nextHandle,bio:nextBio};closeModal('profileModal');render();await refreshShared();alert('تم حفظ بيانات الملف الشخصي.');}catch(e){alert(e.message)}
+}
+let searchMode='posts',searchTimer=null;
+function searchPrompt(){
+ if(!isAuthenticated()){openAuthGate();return}
+ let box=document.getElementById('respectSearchModal');
+ if(!box){
+  box=document.createElement('div');box.id='respectSearchModal';box.className='search-overlay';
+  box.innerHTML=`<section class="search-dialog" role="dialog" aria-modal="true" aria-label="البحث">
+   <div class="search-head"><button class="search-close" onclick="closeSearch()">×</button><input id="respectSearchInput" type="search" autocomplete="off" placeholder="ابحث عن تغريدة أو حساب أو وسم..."></div>
+   <div class="search-tabs"><button class="active" data-search-tab="posts" onclick="setSearchMode('posts')">التغريدات</button><button data-search-tab="accounts" onclick="setSearchMode('accounts')">الحسابات</button></div>
+   <div id="respectSearchResults" class="search-results"><div class="search-hint">اكتب كلمة أو اسم حساب للبحث.</div></div>
+  </section>`;
+  document.body.appendChild(box);
+  box.addEventListener('click',e=>{if(e.target===box)closeSearch()});
+  document.getElementById('respectSearchInput').addEventListener('input',e=>{
+   clearTimeout(searchTimer);const q=e.target.value.trim();
+   if(!q){document.getElementById('respectSearchResults').innerHTML='<div class="search-hint">اكتب كلمة أو اسم حساب للبحث.</div>';return}
+   document.getElementById('respectSearchResults').innerHTML='<div class="search-hint">جاري البحث...</div>';
+   searchTimer=setTimeout(()=>runSearch(q),250);
+  });
+ }
+ box.style.display='flex';document.getElementById('respectSearchInput').value='';
+ document.getElementById('respectSearchResults').innerHTML='<div class="search-hint">اكتب كلمة أو اسم حساب للبحث.</div>';
+ setSearchMode('posts');setTimeout(()=>document.getElementById('respectSearchInput')?.focus(),40);
+}
+function closeSearch(){const x=document.getElementById('respectSearchModal');if(x)x.style.display='none';clearTimeout(searchTimer)}
+function setSearchMode(mode){searchMode=mode;document.querySelectorAll('[data-search-tab]').forEach(b=>b.classList.toggle('active',b.dataset.searchTab===mode));const q=document.getElementById('respectSearchInput')?.value.trim();if(q)runSearch(q)}
+async function runSearch(q){
+ const target=document.getElementById('respectSearchResults');if(!target)return;
+ try{
+  let data;
+  if(apiUser?.localOnly){
+   const accounts=Object.entries(readRespectAccounts()).map(([email,a],i)=>({id:'local-'+email,email,name:a.name||'مستخدم',handle:a.handle||a.username||'',avatar:a.avatar||'',bio:a.bio||'',verified:!!a.verified,followers:Number(a.followerBonus||0),isFollowing:false}));
+   const needle=q.toLocaleLowerCase();
+   data={accounts:accounts.filter(a=>(a.name+' '+a.handle).toLocaleLowerCase().includes(needle)),posts:(state.posts||[]).filter(p=>(p.text+' '+p.author+' '+p.handle).toLocaleLowerCase().includes(needle))};
+  }else{data=await api('/search?q='+encodeURIComponent(q))}
+  if(searchMode==='accounts'){
+   const accounts=Array.isArray(data.accounts)?data.accounts:[];
+   target.innerHTML=accounts.length?accounts.map(a=>`<div class="search-account"><div class="search-avatar">${a.avatar?`<img src="${esc(a.avatar)}" alt="">`:'☈'}</div><div style="flex:1;min-width:0"><b>${esc(a.name)}${verifiedBadge(a.verified)}</b><div class="handle">@${esc(a.handle)} · ${formatCount(a.followers)} متابع</div><div class="search-bio">${esc(a.bio||'')}</div></div>${a.id!==apiUser?.id?`<button class="pill" onclick="toggleFollow(${a.id},this)">${a.isFollowing?'إلغاء المتابعة':'متابعة'}</button>`:''}</div>`).join(''):'<div class="search-hint">ما لقينا حسابات تطابق بحثك.</div>';
+  }else{
+   const posts=Array.isArray(data.posts)?data.posts:[];
+   target.innerHTML=posts.length?posts.map(p=>`<article class="search-post"><b>${esc(p.author)}${verifiedBadge(p.verified)}</b> <span class="handle">@${esc(p.handle)}</span><div>${esc(p.text)}</div>${p.image?`<img src="${esc(p.image)}" alt="مرفق">`:''}<small>♥ ${p.likes||0}　◉ ${p.views||0}</small></article>`).join(''):'<div class="search-hint">ما لقينا تغريدات تطابق بحثك.</div>';
+  }
+ }catch(e){target.innerHTML=`<div class="search-hint">${esc(e.message||'تعذر البحث حالياً.')}</div>`}
+}
+
+let openMenuPostId=null;
+function openPostMenu(ev,id){
+ ev.stopPropagation();document.querySelectorAll('.post-menu').forEach(x=>x.remove());
+ const p=findPost(id);if(!p)return;openMenuPostId=id;
+ const menu=document.createElement('div');menu.className='post-menu';
+ const own=String(p.handle)===String(apiUser?.username||state.user.handle);
+ menu.innerHTML=`<button type="button" onclick="hidePost(${Number(id)})">إخفاء التغريدة</button>${own?`<button type="button" onclick="deletePost(${Number(id)})" style="color:#ff7894">حذف التغريدة</button>`:`<button type="button" onclick="blockAuthor(${Number(id)})">حظر @${esc(p.handle)}</button>`}<button type="button" onclick="reportPost(${Number(id)})">إبلاغ عن التغريدة</button>`;
+ ev.currentTarget.parentElement.parentElement.appendChild(menu);
+}
+async function hidePost(id){
+ document.querySelectorAll('.post-menu').forEach(x=>x.remove());
+ try{await api('/posts/'+id+'/hide','POST',{});await refreshShared();}
+ catch(e){alert(e.message||'تعذر إخفاء التغريدة.')}
+}
+async function blockAuthor(id){
+ const p=findPost(id);if(!p)return;
+ if(!confirm('هل تريد حظر @'+p.handle+'؟ لن تظهر تغريداته لك بعد الآن.'))return;
+ document.querySelectorAll('.post-menu').forEach(x=>x.remove());
+ try{await api('/posts/'+id+'/block','POST',{});await refreshShared();alert('تم حظر الحساب.');}
+ catch(e){alert(e.message||'تعذر حظر الحساب.')}
+}
+async function reportPost(id){
+ document.querySelectorAll('.post-menu').forEach(x=>x.remove());
+ const reason=prompt('سبب البلاغ:\nمحتوى مسيء\nمحتوى مزعج أو مضلل\nانتحال شخصية\nسبب آخر');
+ if(!reason?.trim())return;
+ const details=prompt('تفاصيل إضافية (اختياري):')||'';
+ try{await api('/posts/'+id+'/report','POST',{reason:reason.trim(),details});alert('تم إرسال البلاغ للإدارة. شكراً لمساعدتنا في الحفاظ على RESPECT APP.');}
+ catch(e){alert(e.message||'تعذر إرسال البلاغ.')}
+}
+async function deletePost(id){
+ document.querySelectorAll('.post-menu').forEach(x=>x.remove());
+ if(!confirm('تأكيد حذف تغريدتك؟ لا يمكن التراجع عن الحذف.'))return;
+ try{await api('/posts/'+id+'/delete','POST',{});await refreshShared();alert('تم حذف التغريدة.')}
+ catch(e){alert(e.message||'تعذر حذف التغريدة.')}
+}
+async function logout(){
+ try{await fetch('/api/auth/logout',{method:'POST',credentials:'include'})}catch(e){}
+ serverAuthenticated=false;openAuthGate();
+}
+function changeBanner(){
+ if(!requireAuth())return;$('bannerPicker').click();
+}
+$('bannerPicker').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ try{await uploadProfileImage('banner',f)}catch(err){alert(err.message||'تعذر تحديث البانر.')}
+ e.target.value='';
+});
+function publishOwnerNews(){
+ const title=$('ownerNewsTitle').value.trim(),body=$('ownerNewsBody').value.trim();
+ if(!title||!body){alert('اكتب عنوان الخبر وتفاصيله.');return}
+ state.news.unshift({id:Date.now(),title,body,created:Date.now(),author:'RESPECT'});
+ $('ownerNewsTitle').value='';$('ownerNewsBody').value='';save();renderNews();alert('تمت إضافة الخبر في هذه النسخة على هذا الجهاز. النشر لجميع المستخدمين يحتاج API وقاعدة بيانات.');
+}
+function renderNews(){
+ const el=$('newsList');if(!el)return;
+ el.className=state.news.length?'':'empty';
+ el.innerHTML=state.news.length?state.news.map(n=>`<article class="news-card"><b>${esc(n.title)}</b><div>${esc(n.body)}</div><div class="tiny">${new Date(n.created).toLocaleString('ar-SA')}</div></article>`).join(''):'<strong>لا توجد أخبار منشورة حالياً</strong>ستظهر هنا الأخبار التي يضيفها الحساب الرسمي أو الإدارة مع مصدرها.';
+}
+
+
+// KICK channels supplied for RESPECT APP
+const KICK_CHANNELS = ["imarwn", "abosmrh", "ogxhusni", "task", "vslom1", "lhamza", "drb7h", "x3bthx", "al_hashidi", "jaber1", "id7o", "omar_enjoy", "m7vb", "fhlwy", "hnodyy", "klash", "moustache", "seagull", "w1pey", "s5b", "xkndr", "sodry", "ahmedspt", "waakd", "i2reap", "f1aisal", "nefoxd", "abo_khrbaa", "nxpapillon", "rogr", "4mjd", "zeus1i", "3mrte0", "alrnd", "peerless"];
+let kickLastCheck=0, kickCheckBusy=false;
+function kickLiveData(payload){
+ const d=payload&&payload.data?payload.data:payload;
+ const stream=d&&(d.livestream||d.stream);
+ const live=!!(stream && stream.is_live!==false) || d?.is_live===true;
+ return live?(stream||d):null;
+}
+function renderKick(){
+ const list=$('kickList');
+ if(list&&!list.innerHTML.trim())list.innerHTML='<div class="empty"><strong>جاري تحميل حالة قنوات كيك</strong>سيتم عرض القنوات المباشرة هنا.</div>';
+}
+async function refreshKickLive(force=false){
+ if(kickCheckBusy||(!force&&Date.now()-kickLastCheck<60000))return;
+ kickCheckBusy=true;kickLastCheck=Date.now();
+ const status=$('kickStatus'),list=$('kickList');
+ if(!status||!list){kickCheckBusy=false;return}
+ status.innerHTML='<span class="dot"></span> جاري تحديث حالة البثوث...';
+ let failed=0,liveItems=[];
+ for(let i=0;i<KICK_CHANNELS.length;i+=5){
+  const batch=KICK_CHANNELS.slice(i,i+5);
+  const results=await Promise.all(batch.map(async slug=>{
+   try{
+    const response=await fetch('https://kick.com/api/v2/channels/'+encodeURIComponent(slug),{headers:{'Accept':'application/json'},cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return {slug,payload:await response.json()};
+   }catch(error){return {slug,error:true}}
+  }));
+  for(const item of results){
+   if(item.error){failed++;continue}
+   const stream=kickLiveData(item.payload);
+   if(stream){
+    const thumbnail=stream.thumbnail?.url||stream.thumbnail||stream.thumbnail_url||'';
+    const title=stream.session_title||stream.title||stream.stream_title||'بث مباشر الآن';
+    liveItems.push({slug:item.slug,title,thumbnail});
+   }
+  }
+ }
+ if(liveItems.length){
+  list.innerHTML=liveItems.map(item=>`<a class="kick-card" href="https://kick.com/${encodeURIComponent(item.slug)}" target="_blank" rel="noopener noreferrer">${item.thumbnail?`<img class="kick-thumb" src="${esc(String(item.thumbnail))}" alt="">`:'<div class="kick-thumb" style="display:grid;place-items:center;font-size:34px">▶</div>'}<div class="kick-card-info"><span class="kick-live-badge">LIVE</span><span class="kick-card-name">${esc(item.slug)}</span><span class="kick-card-title">${esc(item.title)}</span></div></a>`).join('');
+  status.innerHTML='<span class="dot" style="background:#e51d43;box-shadow:0 0 12px #e51d43"></span> '+liveItems.length+' بث مباشر الآن';
+ }else if(failed===0){
+  list.innerHTML='<div class="kick-offline-note"><strong>مافي احد يبث حاليا</strong>ارجع بعد شوي، بنعرض الستريمرز هنا أول ما يبدأون البث.</div>';
+  status.innerHTML='<span class="dot"></span> تم التحقق من جميع القنوات';
+ }else{
+  list.innerHTML='<div class="kick-offline-note"><strong>تعذر التحقق من حالة البث</strong>تعذر الاتصال بكيك للتحقق من جميع القنوات. حاول مرة ثانية بعد قليل.</div>';
+  status.innerHTML='<span class="dot"></span> تعذر التحديث الكامل';
+ }
+ kickCheckBusy=false;
+}
+
+function render(){renderFeed();renderTrends();renderInbox();renderProfile();renderNews()}
+
+const AVATARS=['avatars/avatar-1.jpeg','avatars/avatar-2.jpeg','avatars/avatar-3.jpeg'];
+let chosenAvatar='', uploadedAvatar='';
+let ownerHomeTapCount=0, ownerHomeTapTimer=null;
+function handleHomeTap(){
+ ownerHomeTapCount++; clearTimeout(ownerHomeTapTimer);
+ ownerHomeTapTimer=setTimeout(()=>{ownerHomeTapCount=0;},3500);
+ if(ownerHomeTapCount>=5){ownerHomeTapCount=0;clearTimeout(ownerHomeTapTimer);showOwnerAccess();}
+}
+
+let serverAuthenticated=!!localStorage.getItem('respect_current_user');
+let localAuthMode='signup';
+function isAuthenticated(){return serverAuthenticated===true}
+function requireAuth(){if(isAuthenticated())return true;openAuthGate();return false}
+function openAuthGate(){$('loginGate').classList.remove('hidden')}
+function toggleLocalAuth(){
+ localAuthMode=localAuthMode==='signup'?'login':'signup';
+ $('authName').style.display=localAuthMode==='signup'?'block':'none';
+ $('authHandle').style.display=localAuthMode==='signup'?'block':'none';
+ $('authConfirm').style.display=localAuthMode==='signup'?'block':'none';
+ $('authPassword').autocomplete=localAuthMode==='signup'?'new-password':'current-password';
+ $('authSubmit').textContent=localAuthMode==='signup'?'إنشاء حساب':'تسجيل الدخول';
+ $('authSwitch').textContent=localAuthMode==='signup'?'لدي حساب — تسجيل الدخول':'إنشاء حساب جديد';
+ $('gateStatus').textContent=localAuthMode==='signup'?'كل الخانات مطلوبة لإنشاء الحساب.':'أدخل بريدك وكلمة المرور للدخول.';
+}
+async function passwordHash(value){
+ const bytes=new TextEncoder().encode(value);
+ if(window.crypto?.subtle){const digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+ throw new Error('تعذر إنشاء حماية كلمة المرور في هذا المتصفح. افتح التطبيق من رابط HTTPS.');
+}
+async function submitLocalAuth(){
+ const email=$('authEmail').value.trim().toLowerCase(), password=$('authPassword').value;
+ const accounts=JSON.parse(localStorage.getItem('respect_accounts')||'{}');
+ if(!email||!password||!/^\S+@\S+\.\S+$/.test(email)){alert('أكمل البريد الإلكتروني وكلمة المرور بشكل صحيح.');return}
+ try{
+  if(localAuthMode==='signup'){
+   const name=$('authName').value.trim(), handle=$('authHandle').value.trim().replace(/^@/,'').toLowerCase(), confirm=$('authConfirm').value;
+   if(!name||!handle||!email||!password||!confirm){alert('ممنوع ترك أي خانة فارغة. أكمل جميع البيانات.');return}
+   if(!/^[a-z0-9_]{3,20}$/.test(handle)){alert('اسم المستخدم من 3 إلى 20 حرفاً إنجليزياً أو رقماً أو _.');return}
+   if(password.length<8){alert('كلمة المرور لازم تكون 8 خانات على الأقل.');return}
+   if(password!==confirm){alert('تأكيد كلمة المرور غير مطابق.');return}
+   if(accounts[email]){alert('هذا البريد مسجل مسبقاً. سجّل الدخول بدلاً من ذلك.');return}
+   if(Object.values(accounts).some(a=>a.handle===handle)){alert('اسم المستخدم مستخدم بالفعل.');return}
+   accounts[email]={email,name,handle,passwordHash:await passwordHash(password),createdAt:Date.now()};
+  }else{
+   if(!accounts[email]||accounts[email].passwordHash!==await passwordHash(password)){alert('البريد أو كلمة المرور غير صحيحة.');return}
+  }
+  localStorage.setItem('respect_accounts',JSON.stringify(accounts));
+  const account=accounts[email];localStorage.setItem('respect_current_user',email);
+  const old=state.user;
+  state.user={...old,email:account.email,name:account.name,handle:account.handle,avatar:old.avatar||AVATARS[Math.floor(Math.random()*AVATARS.length)],createdAt:account.createdAt};
+  serverAuthenticated=true;$('loginGate').classList.add('hidden');save();render();showScreen('home');
+ }catch(e){alert(e.message||'تعذر إكمال العملية.')}
+}
+function logout(){localStorage.removeItem('respect_current_user');serverAuthenticated=false;openAuthGate()}
+function checkSession(){
+ const email=localStorage.getItem('respect_current_user'), accounts=JSON.parse(localStorage.getItem('respect_accounts')||'{}');
+ if(email&&accounts[email]){const a=accounts[email];state.user={...state.user,email:a.email,name:a.name,handle:a.handle,createdAt:a.createdAt};serverAuthenticated=true;$('loginGate').classList.add('hidden');save();}
+ else{serverAuthenticated=false;openAuthGate()}
+}
+function openAuth(){if(!isAuthenticated())openAuthGate();else showScreen('profile')}
+function changeAvatarFromAlbum(){
+ const picker=document.createElement('input');picker.type='file';picker.accept='image/*';
+ picker.onchange=()=>{const f=picker.files&&picker.files[0];if(!f)return;if(f.size>3*1024*1024){alert('اختر صورة أقل من 3 ميجابايت.');return;}const r=new FileReader();r.onload=()=>{state.user.avatar=r.result;save()};r.readAsDataURL(f)};
+ picker.click();
+}
+function avatarHTML(size=42){
+ const src=state.user.avatar||'';
+ return src?`<img class="avatar-photo" style="width:${size}px;height:${size}px" src="${src}" alt="الصورة الشخصية">`:`<div class="avatar" style="width:${size}px;height:${size}px">${esc((state.user.name||'☈').slice(0,1))}</div>`;
+}
+function showOwnerAccess(){ $('ownerAccessModal').classList.add('show'); $('ownerAccessCode').value=''; setTimeout(()=>$('ownerAccessCode').focus(),150); }
+function ownerAction(action){
+ fetch('/api/owner/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('ownerSearch').value})})
+ .then(r=>{if(!r.ok)throw new Error();return r.json()}).then(d=>alert(d.message||'تم تنفيذ الطلب.'))
+ .catch(()=>alert('هذه العملية تحتاج ربط API الخاص بلوحة Owner بالخادم.'));
+}
+function addTestFollowers(){
+ const n=Math.max(1,Math.min(100,Number($('testFollowerCount').value)||1)),base=$('testFollowerName').value.trim()||'حساب اختبار';
+ state.testFollowers=state.testFollowers||[];
+ for(let i=0;i<n;i++)state.testFollowers.push({id:Date.now()+i,name:base+' '+(i+1),avatar:AVATARS[i%AVATARS.length],isTest:true});
+ save();renderOwnerStats();
+}
+function clearTestFollowers(){state.testFollowers=[];save();renderOwnerStats()}
+function renderOwnerStats(){
+ const tests=(state.testFollowers||[]).length;
+ $('testFollowerStats').textContent='حسابات اختبار منفصلة: '+tests;
+ $('ownerStats').textContent='حساب محلي حالي: '+(state.user.email||'غير مسجل')+' — حسابات اختبار: '+tests+' — لا يتم احتسابها كمتابعين حقيقيين.';
+}
+
+render();
+setInterval(()=>{if($('kick')&&$('kick').classList.contains('active'))refreshKickLive(true)},90000);
+setInterval(async()=>{if(apiUser&&!document.hidden){try{const d=await api('/feed');state.news=d.news||[];renderNews()}catch(e){console.warn('تعذر تحديث الأخبار',e)}}},60*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&apiUser)refreshShared()});
+window.addEventListener('focus',()=>{if(apiUser)refreshShared()});
+checkSession();
+setInterval(()=>{if(apiUser&&!document.hidden)refreshShared()},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&apiUser)refreshShared()});
+window.addEventListener('focus',()=>{if(apiUser)refreshShared()});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<style>
+#maintenanceGate{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 30%,#241039,#08050d 65%);display:none;align-items:center;justify-content:center;text-align:center;padding:28px;color:#fff}
+#maintenanceGate .maint-card{max-width:440px;border:1px solid #6e3b90;background:#100b18;border-radius:26px;padding:32px 24px;box-shadow:0 20px 80px #000a}
+#maintenanceGate img{width:104px;height:104px;object-fit:cover;border-radius:22px;margin-bottom:18px}
+.owner-account{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #39264a}.owner-account img{width:42px;height:42px;border-radius:50%;object-fit:cover}.owner-account .meta{flex:1;min-width:0}.owner-account small{display:block;color:#a99bbb;overflow-wrap:anywhere}.owner-account button{padding:7px 10px;border-radius:9px;border:1px solid #68418a;background:#1b1028;color:#fff}
+</style>
+<div id="maintenanceGate"><div class="maint-card"><img src="assets/respect-logo.jpeg" alt="RESPECT APP"><h2>RESPECT APP</h2><p>تم قفل التطبيق لإجراء صيانة بسيطة</p><small>نعود إليكم قريباً</small></div></div>
+<script>
+/* Shared backend integration. Requires running server.py over HTTPS in production. */
+const API='/api'; let apiUser=null, apiFeedBusy=false, maintenanceLocked=false, ownerVerified=false;
+async function api(path,method='GET',data=null,extra={}){const r=await fetch(API+path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined,cache:'no-store'});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||'تعذر تنفيذ الطلب');return j}
+function maintenanceView(on){maintenanceLocked=!!on;const isOwner=apiUser?.role==='owner';const gate=$('maintenanceGate');if(gate)gate.style.display=on&&!isOwner?'flex':'none';document.querySelectorAll('main,header,.bottom,#composeModal,#replyModal').forEach(x=>{if(x)x.style.visibility=on&&!isOwner?'hidden':''});const login=$('loginGate');if(login&&on&&!isOwner)login.style.visibility='hidden';else if(login)login.style.visibility='';}
+async function refreshShared(){if(!apiUser||apiFeedBusy)return;apiFeedBusy=true;try{const me=await api('/me');if(me.user){apiUser=me.user;applyApiUser()}const d=await api('/feed');const fd=await api('/following');state.following=fd.following||[];try{const pd=await api('/users/'+apiUser.id);state.profileFollowers=pd.followers||0;state.profileFollowingCount=pd.following||state.following.length}catch(_){state.profileFollowers=0;state.profileFollowingCount=state.following.length}state.posts=d.posts.map(p=>({...p,likes:Array(Math.max(0,p.likes-(p.liked?1:0))).fill('_').concat(p.liked?[apiUser.username]:[]),reposts:Array(Math.max(0,p.reposts-(p.reposted?1:0))).fill('_').concat(p.reposted?[apiUser.username]:[]),replies:p.replies||[],_likes:p.likes,_reposts:p.reposts,liked:p.liked,reposted:p.reposted}));state.news=d.news;render();}catch(e){console.error(e)}finally{apiFeedBusy=false}}
+function renderFeed(){const all=state.posts||[];const posts=feed==='forYou'?all:all.filter(p=>p.handle===apiUser?.username||(state.following||[]).includes(p.handle));$('feedList').innerHTML=posts.length?posts.map(p=>`<article class="post"><div class="post-avatar">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:'☈'}</div><div class="postbody" style="position:relative"><div class="posttop"><span class="name">${esc(p.author)}${verifiedBadge(p.verified)}</span><span class="handle">@${esc(p.handle)}</span><span class="time">· ${new Date(p.created).toLocaleString('ar-SA')}</span></div><div class="posttext">${esc(p.text)}</div>${p.image?`<img class="post-media" src="${esc(p.image)}" alt="مرفق التغريدة">`:''}<div class="actions"><button class="action reply" onclick="replyTweet(${p.id})">${ICONS.reply}<span>${p.replies.length||''}</span></button><button class="action repost ${p.reposted?'on':''}" onclick="repost(${p.id})">${ICONS.repost}<span>${p._reposts||0}</span></button><button class="action like ${p.liked?'on':''}" onclick="like(${p.id})">${ICONS.like}<span>${p._likes||0}</span></button><span class="action">${ICONS.views}<span>—</span></span></div></div></article>`).join(''):'<div class="empty"><strong>لا توجد تغريدات هنا بعد</strong>ابدأ بنشر أول تغريدة حقيقية.</div>'}
+async function submitLocalAuth(){
+ const btn=$('authSubmit'), status=$('gateStatus');
+ const email=$('authEmail').value.trim().toLowerCase(), password=$('authPassword').value;
+ const setStatus=(msg,isError=false)=>{status.textContent=msg;status.style.color=isError?'#ff8b9b':'#cbb7df'};
+ if(btn.disabled)return;
+ try{
+  if(!email||!/^[^\s@]+@gmail\.com$/i.test(email))throw new Error('اكتب أي بريد صحيح ينتهي بـ @gmail.com.');
+  if(!password)throw new Error('أدخل كلمة المرور.');
+  btn.disabled=true;btn.textContent=localAuthMode==='signup'?'جارٍ إنشاء الحساب...':'جارٍ تسجيل الدخول...';
+  setStatus('يتم الاتصال بالخادم وحفظ بياناتك...');
+  let d;
+  if(localAuthMode==='signup'){
+   const name=$('authName').value.trim(),username=$('authHandle').value.trim().replace(/^@/,'').toLowerCase(),confirm=$('authConfirm').value;
+   if(!name||!username||!confirm)throw new Error('أكمل جميع الخانات المطلوبة.');
+   if(!/^[a-z0-9_]{3,20}$/.test(username))throw new Error('اسم المستخدم من 3 إلى 20 حرفاً إنجليزياً أو رقماً أو _.');
+   if(password.length<8)throw new Error('كلمة المرور يجب أن تكون 8 خانات على الأقل.');
+   if(password!==confirm)throw new Error('تأكيد كلمة المرور غير مطابق.');
+   d=await api('/auth/signup','POST',{email,name,username,password});
+  }else{
+   try{d=await api('/auth/login','POST',{email,password})}
+   catch(loginError){
+    const legacyAccounts=JSON.parse(localStorage.getItem('respect_accounts')||'{}'),legacy=legacyAccounts[email];
+    if(!legacy||legacy.passwordHash!==await passwordHash(password))throw loginError;
+    d=await api('/auth/signup','POST',{email,name:legacy.name||'مستخدم RESPECT',username:legacy.handle,password});
+    const oldState=JSON.parse(localStorage.getItem('respect_app_state')||'{}');
+    if(oldState.user?.email===email&&oldState.user.avatar)await api('/profile','POST',{avatar:oldState.user.avatar});
+    const oldPosts=(oldState.posts||[]).filter(p=>String(p.handle||'').replace(/^@/,'').toLowerCase()===String(legacy.handle||'').toLowerCase());
+    if(oldPosts.length){const moved=await api('/migrate/posts','POST',{posts:oldPosts});setStatus('تم نقل الحساب القديم و'+moved.imported+' تغريدة.');}
+   }
+  }
+  apiUser=d.user;applyApiUser();
+  localStorage.setItem('respect_current_user',apiUser.email);
+  $('loginGate').classList.add('hidden');
+  setStatus('تم إنشاء الحساب بنجاح. أهلاً بك في RESPECT APP.');
+  await refreshShared();showScreen('home');await checkMaintenance();
+ }catch(e){
+  const msg=(e instanceof TypeError || /Failed to fetch|NetworkError/i.test(e?.message||''))?'تعذر الاتصال بخادم RESPECT APP. افتح رابط النسخة المستضافة مع تشغيل server.py، ولا تفتح index.html مباشرة.':(e?.message||'تعذر إنشاء الحساب. تأكد من تشغيل خادم التطبيق.');
+  setStatus(msg,true);
+  alert(msg);
+ }finally{
+  btn.disabled=false;btn.textContent=localAuthMode==='signup'?'إنشاء حساب':'تسجيل الدخول';
+ }
+}
+function applyApiUser(){state.user={...state.user,...apiUser,name:apiUser.name,handle:apiUser.username,email:apiUser.email,avatar:apiUser.avatar||'',bio:apiUser.bio||'',banner:apiUser.banner||'',createdAt:apiUser.createdAt||state.user.createdAt};serverAuthenticated=true}
+async function checkSession(){try{const d=await api('/me');apiUser=d.user;if(apiUser){applyApiUser();$('loginGate').classList.add('hidden');await refreshShared()}else{serverAuthenticated=false;$('loginGate').classList.remove('hidden')}}catch(e){serverAuthenticated=false;$('loginGate').classList.remove('hidden')}await checkMaintenance()}
+async function checkMaintenance(){try{const d=await api('/maintenance');maintenanceView(d.maintenance)}catch(e){}}
+async function logout(){try{await api('/auth/logout','POST',{})}catch(e){}apiUser=null;serverAuthenticated=false;openAuthGate();await checkMaintenance()}
+async function publishTweet(){const text=$('tweetText').value.trim();if(!text)return alert('اكتب محتوى التغريدة أولاً.');try{await api('/posts','POST',{text});closeModal('composeModal');$('tweetText').value='';await refreshShared();showScreen('home')}catch(e){alert(e.message)}}
+async function like(id){try{await api('/posts/'+id+'/like','POST',{});await refreshShared()}catch(e){alert(e.message)}}
+async function repost(id){try{await api('/posts/'+id+'/repost','POST',{});await refreshShared()}catch(e){alert(e.message)}}
+function replyTweet(id){activeReplyId=id;const p=findPost(id);if(!p)return;$('replyParent').innerHTML=`<b>${esc(p.author)}${verifiedBadge(p.verified)} <span class="handle">@${esc(p.handle)}</span></b><div>${esc(p.text)}</div>`;$('replyList').innerHTML=(p.replies||[]).map(r=>`<div class="reply-item"><b>${esc(r.author)}${verifiedBadge(r.verified)} <span class="handle">@${esc(r.handle)}</span></b><p>${esc(r.text)}</p></div>`).join('')||'<div class="tiny">لا توجد ردود بعد.</div>';$('replyText').value='';$('replyModal').classList.add('show')}
+async function sendReply(){const text=$('replyText').value.trim();if(!text)return alert('اكتب ردك أولاً.');try{await api('/posts/'+activeReplyId+'/reply','POST',{text});closeModal('replyModal');await refreshShared()}catch(e){alert(e.message)}}
+async function publishOwnerNews(){const title=$('ownerNewsTitle').value.trim(),body=$('ownerNewsBody').value.trim();try{await api('/admin/news','POST',{title,body});$('ownerNewsTitle').value='';$('ownerNewsBody').value='';await refreshShared();alert('تم نشر الخبر لجميع المستخدمين')}catch(e){alert(e.message)}}
+async function verifyOwnerAccess(){try{await api('/owner/verify','POST',{code:$('ownerAccessCode').value});ownerVerified=true;closeModal('ownerAccessModal');$('ownerAccessError').textContent='';$('ownerModal').classList.add('show');await renderOwnerTools()}catch(e){$('ownerAccessError').textContent=e.message}}
+async function renderOwnerTools(){if(!apiUser||apiUser.role!=='owner')return;let host=document.getElementById('ownerServerTools');if(!host){host=document.createElement('div');host.id='ownerServerTools';$('ownerModal').querySelector('.sheet').append(host)}host.innerHTML=`<div class="owner-card"><b>التحكم بالتطبيق</b><p id="maintStatus">جارٍ قراءة الحالة...</p><div class="owner-actions"><button class="pill" onclick="setMaintenance(true)">قفل التطبيق</button><button class="pill" onclick="setMaintenance(false)">فتح التطبيق</button></div></div><div class="owner-card"><b>بلاغات التغريدات</b><button class="pill" onclick="loadPostReports()">عرض البلاغات</button><div id="serverPostReports"></div></div><div class="owner-card"><b>إدارة الحسابات والصلاحيات</b><input id="serverAccountSearch" placeholder="ابحث بالاسم أو Username أو البريد"><button class="pill" onclick="loadOwnerAccounts()">بحث عن الحسابات</button><div id="serverAccounts"></div></div><div class="owner-card"><b>الاقتراحات الموجهة للأونر</b><button class="pill" onclick="loadSuggestions(true)">عرض الاقتراحات</button><div id="serverSuggestions"></div></div>`;const m=await api('/maintenance');$('maintStatus').textContent=m.maintenance?'حالة التطبيق: مغلق للصيانة':'حالة التطبيق: مفتوح';await loadOwnerAccounts()}
+async function loadPostReports(){
+ try{const d=await api('/owner/reports');const host=$('serverPostReports');host.innerHTML=d.reports.length?d.reports.map(r=>`<div class="owner-card"><b>بلاغ #${r.id} · @${esc(r.target)}</b><p>${esc(r.text)}</p><small>المبلّغ: @${esc(r.reporter)} · ${new Date(r.created).toLocaleString('ar-SA')}</small><p>السبب: ${esc(r.reason)}</p>${r.details?`<p>${esc(r.details)}</p>`:''}<small>الحالة: ${esc(r.status)}</small><button class="pill" onclick="markPostReport(${r.id})">تمت المراجعة</button></div>`).join(''):'لا توجد بلاغات حالياً.'}catch(e){$('serverPostReports').textContent=e.message}
+}
+async function markPostReport(id){try{await api('/owner/reports/status','POST',{id,status:'reviewed'});await loadPostReports()}catch(e){alert(e.message)}}
+async function setMaintenance(locked){if(!confirm(locked?'تأكيد قفل التطبيق على جميع المستخدمين؟':'تأكيد فتح التطبيق لجميع المستخدمين؟'))return;try{const d=await api('/owner/maintenance','POST',{locked});$('maintStatus').textContent=d.maintenance?'حالة التطبيق: مغلق للصيانة':'حالة التطبيق: مفتوح';maintenanceView(d.maintenance);alert(d.maintenance?'تم قفل التطبيق':'تم فتح التطبيق')}catch(e){alert(e.message)}}
+async function loadOwnerAccounts(){try{const q=$('serverAccountSearch')?.value||'';const d=await api('/owner/accounts','GET',null,{'X-Search':q});$('serverAccounts').innerHTML=d.accounts.map(a=>`<div class="owner-account"><img src="${esc(a.avatar||'assets/respect-logo.jpeg')}"><div class="meta"><b>${esc(a.name)} ${a.verified?verifiedBadge(true)+' موثق':''}</b><small>@${esc(a.username)} · ${esc(a.email)} · ${esc(a.role)}</small></div>${a.role==='owner'?'OWNER':`<button onclick="grantPerm(${a.id},true)">تعيين مدير</button><button onclick="grantPerm(${a.id},false)">سحب الإدارة</button>`}</div><div class="tiny">الصلاحيات: <label><input type="checkbox" id="n${a.id}" ${a.canNews?'checked':''}> نشر الأخبار</label> <label><input type="checkbox" id="s${a.id}" ${a.canSuggestions?'checked':''}> إدارة الاقتراحات</label> <button class="pill" onclick="savePerm(${a.id})">حفظ الصلاحيات</button></div><div class="owner-actions"><label><input type="checkbox" id="v${a.id}" ${a.verified?'checked':''}> توثيق الحساب</label><input id="fb${a.id}" type="number" min="0" max="100000000" value="${a.followerDisplay??''}" placeholder="العدد الظاهر للمتابعين (فارغ = العدد الفعلي)"><button class="pill" onclick="saveAccountStatus(${a.id})">حفظ التوثيق والمتابعين</button></div>`).join('')||'لا توجد حسابات مطابقة'}catch(e){$('serverAccounts').textContent=e.message}}
+async function saveAccountStatus(id){try{await api('/owner/account-settings','POST',{userId:id,verified:$('v'+id).checked,followerDisplay:$('fb'+id).value.trim()===''?null:Number($('fb'+id).value)});alert('تم حفظ التوثيق وعدد المتابعين الظاهر.');await loadOwnerAccounts();await refreshShared()}catch(e){alert(e.message)}}
+async function toggleFollow(id,button){try{if(apiUser?.localOnly){alert('المتابعة المشتركة تتطلب تشغيل الخادم.');return}const d=await api('/follow/'+id,'POST',{});button.textContent=d.following?'إلغاء المتابعة':'متابعة';const q=$('respectSearchInput')?.value;if(q)await runSearch(q);await refreshShared();}catch(e){alert(e.message)}}
+async function grantPerm(id,admin){try{await api('/owner/permissions','POST',{userId:id,admin,canNews:admin,canSuggestions:false});await loadOwnerAccounts()}catch(e){alert(e.message)}}
+async function savePerm(id){try{await api('/owner/permissions','POST',{userId:id,admin:true,canNews:$('n'+id).checked,canSuggestions:$('s'+id).checked});await loadOwnerAccounts()}catch(e){alert(e.message)}}
+async function setSuggestionStatus(id,status,owner=true){try{await api('/admin/suggestions/status','POST',{id,status});await loadSuggestions(owner)}catch(e){alert(e.message)}}
+async function loadSuggestions(owner=false){try{const d=await api(owner?'/owner/suggestions':'/admin/suggestions');$('serverSuggestions').innerHTML=d.suggestions.map(x=>`<div class="owner-card"><b>${esc(x.name)} (@${esc(x.username)})</b><p>${esc(x.body)}</p><small>${new Date(x.created).toLocaleString('ar-SA')} · ${esc(x.status)}</small><button class="pill" onclick="setSuggestionStatus(${x.id},'reviewed',true)">تمت المراجعة</button></div>`).join('')||'لا توجد اقتراحات'}catch(e){$('serverSuggestions').textContent=e.message}}
+function renderNews(){const el=$('newsList');if(!el)return;el.className=state.news?.length?'':'empty';el.innerHTML=state.news?.length?state.news.map(n=>`<article class="news-card"><b>${esc(n.title)}</b><div>${esc(n.body)}</div><div class="tiny">${new Date(n.created).toLocaleString('ar-SA')}</div></article>`).join(''):'<strong>لا توجد أخبار منشورة حالياً</strong>ستظهر هنا الأخبار المنشورة.'}
+async function imageAsCompressedDataURL(file,kind){
+ if(!file||!file.type.startsWith('image/'))throw new Error('اختر ملف صورة صالح.');
+ if(file.size>12*1024*1024)throw new Error('حجم الصورة كبير؛ الحد 12 ميجابايت قبل الضغط.');
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('تعذرت قراءة الصورة.'));r.readAsDataURL(file)});
+ const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('صيغة الصورة غير مدعومة؛ جرّب JPG أو PNG.'));im.src=data});
+ const maxW=kind==='banner'?1600:640,maxH=kind==='banner'?700:640,scale=Math.min(1,maxW/img.width,maxH/img.height);
+ const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ let quality=.84,out=canvas.toDataURL('image/jpeg',quality);
+ while(out.length>1_650_000&&quality>.48){quality-=.08;out=canvas.toDataURL('image/jpeg',quality)}
+ if(out.length>1_900_000)throw new Error('الصورة ما زالت كبيرة بعد الضغط؛ اختر صورة أصغر.');
+ return out;
+}
+async function uploadProfileImage(kind,file){
+ if(!requireAuth())return;
+ const field=kind==='banner'?'banner':'avatar';
+ const data=await imageAsCompressedDataURL(file,kind);
+ const payload={};payload[field]=data;
+ if(apiUser?.localOnly){
+  const accounts=readRespectAccounts(),email=apiUser.email,account=accounts[email];
+  if(!account)throw new Error('تعذر العثور على الحساب المحلي.');
+  account[field]=data;accounts[email]=account;writeRespectAccounts(accounts);
+ }else{await api('/profile','POST',payload)}
+ apiUser=apiUser||{};apiUser[field]=data;state.user[field]=data;
+ localStorage.setItem('respect_app_state',JSON.stringify(state));
+ renderProfile();renderFeed();
+ alert(kind==='banner'?'تم تحديث البانر وحفظه في حسابك.':'تم تغيير الصورة الشخصية وحفظها في حسابك.');
+}
+async function changeAvatarFromAlbum(){
+ if(!requireAuth())return;
+ const picker=document.createElement('input');picker.type='file';picker.accept='image/*';
+ picker.onchange=async()=>{const f=picker.files&&picker.files[0];if(!f)return;try{await uploadProfileImage('avatar',f)}catch(e){alert(e.message||'تعذر تغيير الصورة.')}};
+ picker.click();
+}
+async function sendSuggestion(){const body=prompt('اكتب اقتراحك لإدارة RESPECT APP:');if(!body?.trim())return;try{await api('/suggestions','POST',{body:body.trim()});alert('وصل اقتراحك إلى الأونر بنجاح.')}catch(e){alert(e.message)}}
+/* Keep the existing secret entrance gesture and add a suggestion entry without changing navigation. */
+async function openAdminPanel(){if(!apiUser||apiUser.role!=='admin')return alert('ليس لديك صلاحية الإدارة');let box=document.getElementById('adminServerPanel');if(!box){box=document.createElement('div');box.id='adminServerPanel';box.className='owner-card';document.getElementById('profile').append(box)}box.innerHTML=`<h3>لوحة الإدارة</h3>${apiUser.canNews?'<b>نشر أخبار RESPECT APP</b><input id="adminNewsTitle" placeholder="عنوان الخبر"><textarea id="adminNewsBody" placeholder="محتوى الخبر"></textarea><button class="purplebtn" onclick="adminPublishNews()">نشر الخبر</button>':''}${apiUser.canSuggestions?'<hr><b>إدارة الاقتراحات</b><button class="pill" onclick="loadAdminSuggestions()">عرض الاقتراحات</button><div id="adminSuggestionsList"></div>':''}`}
+async function adminPublishNews(){try{await api('/admin/news','POST',{title:$('adminNewsTitle').value,body:$('adminNewsBody').value});alert('تم نشر الخبر');await refreshShared()}catch(e){alert(e.message)}}
+async function loadAdminSuggestions(){try{const d=await api('/admin/suggestions');$('adminSuggestionsList').innerHTML=d.suggestions.map(x=>`<div class="owner-card"><b>${esc(x.name)} (@${esc(x.username)})</b><p>${esc(x.body)}</p><small>${esc(x.status)}</small><button class="pill" onclick="setSuggestionStatus(${x.id},'reviewed',false)">تمت المراجعة</button></div>`).join('')||'لا توجد اقتراحات'}catch(e){alert(e.message)}}
+
+function verifiedBadge(on){return on?'<svg class="verified-badge" viewBox="0 0 20 20" role="img" aria-label="حساب موثق"><path fill="#1d9bf0" d="M10 0.8 12.4 2l2.7-.1 1.2 2.4 2.4 1.2-.1 2.7L19.8 10l-1.2 2.4.1 2.7-2.4 1.2-1.2 2.4-2.7-.1L10 19.8l-2.4-1.2-2.7.1-1.2-2.4-2.4-1.2.1-2.7L.2 10l1.2-2.4-.1-2.7 2.4-1.2 1.2-2.4 2.7.1z"/><path d="m5.5 10.2 2.8 2.7 6.2-6.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}
+function formatCount(value){const n=Math.max(0,Number(value)||0);if(n>=1000000)return (n/1000000).toFixed(n%1000000===0?0:1).replace(/\.0$/,'')+'M';if(n>=1000)return (n/1000).toFixed(n%1000===0?0:1).replace(/\.0$/,'')+'K';return String(Math.floor(n))}
+const respectViewedPosts=new Set();
+async function registerPostView(id){if(!apiUser||respectViewedPosts.has(String(id)))return;respectViewedPosts.add(String(id));try{const d=await api('/posts/'+id+'/view','POST',{});const p=state.posts.find(x=>Number(x.id)===Number(id));if(p){p.views=d.views;const el=document.querySelector('[data-view-count="'+id+'"]');if(el)el.textContent=String(d.views)}}catch(e){respectViewedPosts.delete(String(id));console.warn('Could not register post view:',e)}}
+function renderFeed(){const allPosts=state.posts||[];const posts=feed==='forYou'?allPosts:allPosts.filter(p=>p.handle===apiUser?.username||(state.following||[]).includes(p.handle));$('feedList').innerHTML=posts.length?posts.map(p=>{const own=p.handle===apiUser?.username;return `<article class="post"><div class="post-avatar">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:'☈'}</div><div class="postbody" style="position:relative"><div class="posttop"><span class="name">${esc(p.author)}${verifiedBadge(p.verified)}</span><span class="handle">@${esc(p.handle)}</span><span class="time">· ${new Date(p.created).toLocaleString('ar-SA')}</span><button class="post-more" aria-label="خيارات التغريدة" onclick="openPostMenu(event,${Number(p.id)})">⋮</button></div><div class="posttext">${esc(p.text)}</div>${p.image?`<img class="post-media" src="${esc(p.image)}" alt="مرفق التغريدة">`:''}<div class="actions"><button class="action reply" onclick="replyTweet(${Number(p.id)})">${ICONS.reply}<span>${p.replies?.length||''}</span></button><button class="action repost ${p.reposted?'on':''}" onclick="repost(${Number(p.id)})">${ICONS.repost}<span>${p._reposts||0}</span></button><button class="action like ${p.liked?'on':''}" onclick="like(${Number(p.id)})">${ICONS.like}<span>${p._likes||0}</span></button><span class="action view-count">${ICONS.views}<span data-view-count="${Number(p.id)}">${p.views||0}</span></span><button class="action share" onclick="sharePost(${Number(p.id)})">${ICONS.share}</button></div></div></article>`}).join(''):'<div class="empty"><strong>لا توجد تغريدات هنا بعد</strong>تابع الحسابات أو انتظر تغريدات جديدة.</div>';posts.forEach(p=>registerPostView(p.id))}
+async function publishTweet(){const text=$('tweetText').value.trim();if(!text)return alert('اكتب محتوى التغريدة أولاً.');try{await api('/posts','POST',{text});closeModal('composeModal');$('tweetText').value='';await refreshShared();showScreen('home')}catch(e){alert(e.message)}}
+async function like(id){try{await api('/posts/'+id+'/like','POST',{});await refreshShared()}catch(e){alert(e.message)}}
+async function repost(id){try{await api('/posts/'+id+'/repost','POST',{});await refreshShared()}catch(e){alert(e.message)}}
+async function sendReply(){const text=$('replyText').value.trim();if(!text)return alert('اكتب ردك أولاً.');try{await api('/posts/'+activeReplyId+'/reply','POST',{text});closeModal('replyModal');await refreshShared()}catch(e){alert(e.message)}}
+function renderProfile(){$('profileName').innerHTML=esc(state.user.name)+verifiedBadge(apiUser?.verified);$('profileHandle').textContent='@'+state.user.handle;$('profileAvatar').src=state.user.avatar||'avatars/avatar-1.jpeg';$('profileCover').style.backgroundImage=state.user.banner?`url(\"${state.user.banner}\")`:'';$('miniAvatar').innerHTML=avatarHTML(42);$('replyAvatar').innerHTML=avatarHTML(38);$('bio').textContent=state.user.bio||'أضف نبذة تعريفية عنك.';$('profileEmail').textContent='البريد الإلكتروني مخفي حفاظاً على الخصوصية';$('profileJoined').textContent=state.user.createdAt?'انضم في '+new Date(state.user.createdAt).toLocaleDateString('ar-SA'):'';$('followingCount').textContent=formatCount(state.profileFollowingCount??(state.following||[]).length);$('followersCount').textContent=formatCount(state.profileFollowers??0);document.querySelectorAll('[data-profile-tab]').forEach(b=>b.classList.toggle('active',b.dataset.profileTab===profileTab));renderProfilePosts()}
+// Server-only owner access. No local owner shortcut or client-side privilege escalation.
+async function verifyOwnerAccess(){
+ try{
+  if(!apiUser)throw new Error('سجّل الدخول أولاً.');
+  await api('/owner/verify','POST',{code:$('ownerAccessCode').value});
+  const me=await api('/me');apiUser=me.user;applyApiUser();
+  ownerVerified=true;closeModal('ownerAccessModal');$('ownerAccessError').textContent='';
+  $('ownerModal').classList.add('show');await renderOwnerTools();await loadPostReports();await loadOwnerAccounts();
+ }catch(e){$('ownerAccessError').textContent=e.message||'تعذر دخول لوحة الأونر.'}
+}
+// Place the three-dot control at the upper-left of the profile toolbar.
+(function addProfileMenu(){const bar=document.querySelector('#profile .profile-toolbar');if(bar&&!document.getElementById('ownProfileMenuWrap')){const wrap=document.createElement('div');wrap.className='profile-menu-wrap';wrap.id='ownProfileMenuWrap';wrap.innerHTML='<button class="profile-more" aria-label="خيارات الملف الشخصي" onclick="openOwnProfileMenu(event)">⋮</button>';bar.insertBefore(wrap,bar.firstChild)}})();
+</script>
+
+</body></html>
